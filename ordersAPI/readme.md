@@ -4,24 +4,28 @@ pip install fastapi uvicorn sqlalchemy passlib[crypt] python-jose[cryptography] 
 # Executar a aplicaçao 
 uvicorn main:app --reload
 
-# module para migrarclasses para base de dados
+# Modulo para migrarclasses para a base de dados 
 pip install alembic
 alembic init alembic
 
-# configuraçoes alembic
-no ficheiro alembic.init, alterar o caminho da base de dados(sqlalchemy.url)
-no ficheiro env.py, importar a variavel base
+# Configuraçoes alembic
+No ficheiro alembic.init, alterrar o caminho da base de dados(sqlalchemy.url)
+No ficheiro env.py, importar a variavel Base 
 import sys
-import os
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__),"..")))
+import os 
+sys.apth.append(os.path.abspath(os.path.join(os.path.dirname(__file__),"..")))
 
-ainda no ficheiro env.py, antes da linha target_metadata:
-from models import base
-target_metadata = base.metadata
+Ainda no ficheiro env.py,antes da linha target_metadata:
+from models import Base
+target_metadata = Base.metadata
 
+# Criar o ficheiro de migraçao
+alembic revision --autogenerate -m "nome_migracao"
 
-# Criar o ficheiro de migração
-alembic revision --autogenerate -m "nome_migração"
-
-# Executar a migraçao
+# Executar a migracao
 alembic upgrade head
+
+
+# dependencia
+# É uma função que retorna um valor que  vai ser passada como parametro 
+# 
