@@ -29,3 +29,7 @@ alembic upgrade head
 # dependencia
 # É uma função que retorna um valor que  vai ser passada como parametro 
 # 
+
+
+# Se der erro ao testar a password encriptada executar ao terminal
+py -m pip install passlib == 1.7.4 bycrpty == 4.0.1 
